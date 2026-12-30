@@ -1,0 +1,6 @@
+{
+  "name": "AI VIDEO STUDIO",
+  "description": "A professional AI video, image, voice, and storyboard creation studio with a built-in browser editing suite, cloud project library, and Android-ready PWA.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, plan, and credit balances.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "creator", "studio"] },
+        "dailyCredits": { "type": "number" },
+        "monthlyCredits": { "type": "number" },
+        "creditsUsed": { "type": "number" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "defaultAspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1"] },
+        "lastResetDate": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "plan",
+        "dailyCredits",
+        "monthlyCredits",
+        "creditsUsed",
+        "preferredLanguage",
+        "defaultAspectRatio",
+        "lastResetDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "User video or image studio project with generation settings and storyboard notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z0-9\\-]+$" },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "negativePrompt": { "type": "string", "maxLength": 500 },
+        "style": { "type": "string", "maxLength": 60 },
+        "cameraMovement": { "type": "string", "maxLength": 60 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1"] },
+        "durationSec": { "type": "number" },
+        "quality": { "type": "string", "enum": ["720p", "1080p", "4k"] },
+        "status": { "type": "string", "enum": ["draft", "queued", "storyboard_ready", "completed", "needs_config", "failed"] },
+        "saved": { "type": "boolean" },
+        "storyboardSummary": { "type": "string", "maxLength": 4000 },
+        "sceneCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "toolId",
+        "prompt",
+        "negativePrompt",
+        "style",
+        "cameraMovement",
+        "aspectRatio",
+        "durationSec",
+        "quality",
+        "status",
+        "saved",
+        "storyboardSummary",
+        "sceneCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GenerationRecord": {
+      "title": "GenerationRecord",
+      "description": "Audit log of each AI generation job submitted by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z0-9\\-]+$" },
+        "mode": { "type": "string", "enum": ["video", "image", "voice", "storyboard", "music", "prompt_enhance"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["queued", "completed", "needs_config", "failed"] },
+        "creditsCharged": { "type": "number" },
+        "modelUsed": { "type": "string", "maxLength": 80 },
+        "aspectRatio": { "type": "string", "maxLength": 16 },
+        "durationSec": { "type": "number" },
+        "quality": { "type": "string", "maxLength": 16 },
+        "outputSummary": { "type": "string", "maxLength": 3000 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "toolId",
+        "mode",
+        "prompt",
+        "status",
+        "creditsCharged",
+        "modelUsed",
+        "aspectRatio",
+        "durationSec",
+        "quality",
+        "outputSummary",
+        "errorMessage",
+        "createdAt"
+      ]
+    },
+    "FavoritePrompt": {
+      "title": "FavoritePrompt",
+      "description": "User-saved favorite prompt templates for quick reuse.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z0-9\\-]+$" },
+        "style": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "prompt", "toolId", "style", "createdAt"]
+    },
+    "CreditEntry": {
+      "title": "CreditEntry",
+      "description": "Immutable usage ledger recording transparent credit deductions and daily resets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "delta": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "delta", "balanceAfter", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profiles isolated by UID."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "User-owned studio projects."
+    },
+    "/generations/{generationId}": {
+      "schema": { "$ref": "GenerationRecord" },
+      "description": "User-owned AI generation history records."
+    },
+    "/favoritePrompts/{promptId}": {
+      "schema": { "$ref": "FavoritePrompt" },
+      "description": "User-owned saved favorite prompts."
+    },
+    "/creditLedger/{entryId}": {
+      "schema": { "$ref": "CreditEntry" },
+      "description": "User-owned immutable credit ledger entries."
+    }
+  }
+}
